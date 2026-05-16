@@ -1,0 +1,354 @@
+```html id="n4x7pq"
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>For vagy Since Gyakorló</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#eef4ff;
+    margin:0;
+    padding:20px;
+    display:flex;
+    justify-content:center;
+}
+
+.app{
+    width:100%;
+    max-width:550px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+h1{
+    text-align:center;
+    color:#2c3e50;
+}
+
+details{
+    margin-top:20px;
+    background:#f3f7ff;
+    padding:12px;
+    border-radius:12px;
+}
+
+summary{
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.help{
+    margin-top:10px;
+    line-height:1.8;
+}
+
+.tag{
+    display:inline-block;
+    background:#dfe9ff;
+    padding:6px 10px;
+    border-radius:10px;
+    margin:5px;
+}
+
+.sentence{
+    margin-top:25px;
+    font-size:26px;
+    font-weight:bold;
+    line-height:1.5;
+    color:#34495e;
+}
+
+.question{
+    margin-top:25px;
+    font-size:20px;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    margin-top:14px;
+    border:none;
+    border-radius:12px;
+    background:#4f8cff;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+button:hover{
+    background:#346de0;
+}
+
+.result{
+    margin-top:25px;
+    padding:18px;
+    border-radius:14px;
+    background:#eef5ff;
+}
+
+.correct{
+    color:green;
+    font-size:24px;
+    font-weight:bold;
+}
+
+.wrong{
+    color:crimson;
+    font-size:24px;
+    font-weight:bold;
+}
+
+.solution{
+    margin-top:15px;
+    font-size:24px;
+    font-weight:bold;
+}
+
+.explanation{
+    margin-top:15px;
+    line-height:1.6;
+}
+
+.next-btn{
+    background:#27ae60;
+}
+
+.next-btn:hover{
+    background:#1f8a4d;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="app">
+
+<div class="card">
+
+<h1>For vagy Since?</h1>
+
+<details>
+<summary>Segítség megnyitása</summary>
+
+<div class="help">
+
+<b>Időpont → SINCE</b><br>
+
+<span class="tag">Monday</span>
+<span class="tag">2019</span>
+<span class="tag">yesterday</span>
+<span class="tag">8 o'clock</span>
+<span class="tag">January</span>
+<span class="tag">last week</span>
+
+<br><br>
+
+<b>Időtartam → FOR</b><br>
+
+<span class="tag">two days</span>
+<span class="tag">three years</span>
+<span class="tag">a long time</span>
+<span class="tag">five hours</span>
+<span class="tag">ten minutes</span>
+
+</div>
+
+</details>
+
+<div class="sentence" id="sentence"></div>
+
+<div class="question">
+Ez időpont vagy időtartam?
+</div>
+
+<button onclick="checkAnswer('since')">
+Időpont
+</button>
+
+<button onclick="checkAnswer('for')">
+Időtartam
+</button>
+
+<div id="resultBox" class="result" style="display:none;"></div>
+
+<button id="nextButton"
+        class="next-btn"
+        style="display:none;"
+        onclick="nextSentence()">
+Következő mondat
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+const sinceExpressions = [
+"Monday",
+"2018",
+"yesterday",
+"last week",
+"January",
+"8 o'clock",
+"this morning",
+"childhood",
+"May",
+"Friday"
+];
+
+const forExpressions = [
+"two days",
+"three years",
+"five hours",
+"a long time",
+"ten minutes",
+"two weeks",
+"many years",
+"four months",
+"half an hour",
+"ages"
+];
+
+const subjects = [
+"I",
+"We",
+"They",
+"She",
+"He",
+"My brother",
+"My parents",
+"Our teacher"
+];
+
+const verbs = [
+"lived here",
+"studied English",
+"waited",
+"worked here",
+"known Anna",
+"been tired",
+"played football",
+"been friends",
+"watched TV",
+"used this phone"
+];
+
+let currentAnswer = "";
+let currentSentence = "";
+
+function generateSentence(){
+
+    const useSince = Math.random() < 0.5;
+
+    const subject =
+        subjects[Math.floor(Math.random() * subjects.length)];
+
+    const verb =
+        verbs[Math.floor(Math.random() * verbs.length)];
+
+    if(useSince){
+
+        const expression =
+            sinceExpressions[Math.floor(Math.random() * sinceExpressions.length)];
+
+        currentAnswer = "since";
+
+        currentSentence =
+            `${subject} have/has ${verb} ___ ${expression}.`;
+
+    } else {
+
+        const expression =
+            forExpressions[Math.floor(Math.random() * forExpressions.length)];
+
+        currentAnswer = "for";
+
+        currentSentence =
+            `${subject} have/has ${verb} ___ ${expression}.`;
+    }
+
+    document.getElementById("sentence").innerText =
+        currentSentence;
+
+    document.getElementById("resultBox").style.display = "none";
+
+    document.getElementById("nextButton").style.display = "none";
+}
+
+function checkAnswer(answer){
+
+    const resultBox =
+        document.getElementById("resultBox");
+
+    resultBox.style.display = "block";
+
+    if(answer === currentAnswer){
+
+        resultBox.innerHTML = `
+            <div class="correct">
+                Great! 🎉
+            </div>
+
+            <div class="solution">
+                ${currentSentence.replace("___", currentAnswer)}
+            </div>
+
+            <div class="explanation">
+                ${
+                    currentAnswer === "since"
+                    ? "Ez időpontra utal, ezért SINCE."
+                    : "Ez időtartamra utal, ezért FOR."
+                }
+            </div>
+        `;
+
+    } else {
+
+        resultBox.innerHTML = `
+            <div class="wrong">
+                Oops! 😅
+            </div>
+
+            <div class="solution">
+                ${currentSentence.replace("___", currentAnswer)}
+            </div>
+
+            <div class="explanation">
+                ${
+                    currentAnswer === "since"
+                    ? "Ez időpontra utal, ezért SINCE."
+                    : "Ez időtartamra utal, ezért FOR."
+                }
+            </div>
+        `;
+    }
+
+    document.getElementById("nextButton").style.display =
+        "block";
+}
+
+function nextSentence(){
+    generateSentence();
+}
+
+generateSentence();
+
+</script>
+
+</body>
+</html>
+```
